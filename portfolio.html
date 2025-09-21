@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio - Noxus Studio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .portfolio-header {
+            padding: 120px 0 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .portfolio-header h1 {
+            color: var(--white);
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .portfolio-description {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .project-detail {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .project-detail:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .project-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+            margin-bottom: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .project-info {
+            padding: 20px 0;
+        }
+        
+        .project-info h2 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        
+        .project-category {
+            background: linear-gradient(45deg, var(--accent-color), #0056b3);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .project-description {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: var(--secondary-color);
+            margin-bottom: 35px;
+            text-align: justify;
+        }
+        
+        .project-features {
+            list-style: none;
+            margin-bottom: 35px;
+            padding: 0;
+        }
+        
+        .project-features li {
+            padding: 12px 0;
+            color: var(--secondary-color);
+            position: relative;
+            padding-left: 30px;
+            font-size: 1.05rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .project-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .project-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+            top: 10px;
+        }
+        
+        .project-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+        
+        .result-item {
+            background: linear-gradient(135deg, rgba(0, 123, 255, 0.1), rgba(0, 123, 255, 0.05));
+            color: var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 15px;
+            font-weight: 700;
+            text-align: center;
+            border: 2px solid rgba(0, 123, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .result-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 123, 255, 0.2);
+        }
+        
+        .project-gallery {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+        
+        .main-image:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+        
+        .gallery-thumbnails {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .thumbnail {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .thumbnail:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .tech-stack {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+        
+        .tech-item {
+            background: linear-gradient(135deg, var(--light-gray), #e9ecef);
+            color: var(--dark-gray);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .tech-item:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .project-cta {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 20px;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--accent-color), #0056b3);
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Responsividade aprimorada */
+        @media (max-width: 1024px) {
+            .project-content {
+                gap: 60px;
+                max-width: 900px;
+            }
+            
+            .main-image {
+                height: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .portfolio-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .portfolio-description {
+                font-size: 1.1rem;
+                padding: 0 20px;
+            }
+            
+            .project-detail {
+                padding: 60px 0;
+            }
+            
+            .project-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+                padding: 0 20px;
+            }
+            
+            .project-info h2 {
+                font-size: 2rem;
+                text-align: center;
+            }
+            
+            .project-category {
+                display: block;
+                text-align: center;
+                margin: 0 auto 25px;
+                width: fit-content;
+            }
+            
+            .project-description {
+                text-align: left;
+            }
+            
+            .project-results {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 10px;
+            }
+            
+            .result-item {
+                padding: 12px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .tech-stack {
+                justify-content: center;
+                gap: 8px;
+            }
+            
+            .tech-item {
+                font-size: 0.85rem;
+                padding: 6px 12px;
+            }
+            
+            .main-image {
+                height: 250px;
+            }
+            
+            .thumbnail {
+                height: 100px;
+            }
+            
+            .gallery-thumbnails {
+                gap: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .portfolio-header {
+                padding: 100px 0 40px;
+            }
+            
+            .portfolio-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .project-detail {
+                padding: 40px 0;
+            }
+            
+            .project-content {
+                gap: 40px;
+                padding: 0 15px;
+            }
+            
+            .project-info h2 {
+                font-size: 1.6rem;
+            }
+            
+            .project-results {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .main-image {
+                height: 200px;
+            }
+            
+            .thumbnail {
+                height: 80px;
+            }
+            
+            .back-to-top {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/noxus-logo.svg" alt="Noxus Studio Logo">
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="portfolio.html" class="active">Portfólio</a></li>
+                    <li><a href="servicos.html">Serviços</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </nav>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="portfolio-header">
+        <div class="container">
+            <h1>Nossos Projetos de Destaque</h1>
+            <div class="portfolio-description">
+                <p>Conheça em detalhes nossos projetos mais impactantes e os resultados alcançados para nossos clientes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- E-commerce Moda Feminina -->
+    <section id="ecommerce-moda" class="project-detail">
+        <div class="container">
+            <div class="project-content">
+                <div class="project-info">
+                    <span class="project-category">E-commerce</span>
+                    <h2>E-commerce Moda Feminina</h2>
+                    <p class="project-description">
+                        Desenvolvemos uma plataforma completa de e-commerce para uma loja de moda feminina, 
+                        focando na experiência do usuário e conversão de vendas. O projeto incluiu design 
+                        responsivo, sistema de pagamento integrado e painel administrativo.
+                    </p>
+                    
+                    <ul class="project-features">
+                        <li>Design responsivo e moderno</li>
+                        <li>Sistema de carrinho e checkout otimizado</li>
+                        <li>Integração com gateways de pagamento</li>
+                        <li>Painel administrativo completo</li>
+                        <li>SEO otimizado para Google</li>
+                        <li>Sistema de avaliações de produtos</li>
+                    </ul>
+                    
+                    <div class="tech-stack">
+                        <span class="tech-item">WordPress</span>
+                        <span class="tech-item">WooCommerce</span>
+                        <span class="tech-item">PHP</span>
+                        <span class="tech-item">MySQL</span>
+                        <span class="tech-item">JavaScript</span>
+                    </div>
+                    
+                    <div class="project-results">
+                        <div class="result-item">R$ 150k faturamento</div>
+                        <div class="result-item">5k usuários</div>
+                        <div class="result-item">+300% vendas</div>
+                    </div>
+                </div>
+                <div class="project-gallery">
+                    <img src="images/site moda.jpg" alt="Site E-commerce Moda Feminina" class="main-image">
+                    <div class="gallery-thumbnails">
+                        <img src="images/nicho moda.jpg" alt="Design do nicho" class="thumbnail">
+                        <img src="images/montagem moda.jpg" alt="Montagem final" class="thumbnail">
+                    </div>
+                </div>
+            </div>
+            <div class="project-cta">
+                <a href="https://wa.me/5586999662001" target="_blank" class="btn btn-primary">Quero um E-commerce Como Este</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sistema de Agendamentos -->
+    <section id="sistema-agendamentos" class="project-detail">
+        <div class="container">
+            <div class="project-content">
+                <div class="project-gallery">
+                    <img src="images/site medico.jpg" alt="Site Sistema de Agendamentos" class="main-image">
+                    <div class="gallery-thumbnails">
+                        <img src="images/nicho medico.jpg" alt="Design do nicho médico" class="thumbnail">
+                        <img src="images/montagem.jpg" alt="Montagem final" class="thumbnail">
+                    </div>
+                </div>
+                <div class="project-info">
+                    <span class="project-category">Sistema Web</span>
+                    <h2>Sistema Completo de Agendamentos</h2>
+                    <p class="project-description">
+                        Criamos um sistema completo de agendamentos para clínicas e consultórios, 
+                        permitindo que pacientes marquem consultas online e profissionais gerenciem 
+                        sua agenda de forma eficiente.
+                    </p>
+                    
+                    <ul class="project-features">
+                        <li>Agendamento online 24/7</li>
+                        <li>Calendário interativo para profissionais</li>
+                        <li>Notificações automáticas por email/SMS</li>
+                        <li>Gestão de pacientes e histórico</li>
+                        <li>Relatórios de atendimento</li>
+                        <li>Integração com WhatsApp</li>
+                    </ul>
+                    
+                    <div class="tech-stack">
+                        <span class="tech-item">React</span>
+                        <span class="tech-item">Node.js</span>
+                        <span class="tech-item">MongoDB</span>
+                        <span class="tech-item">Express</span>
+                        <span class="tech-item">Socket.io</span>
+                    </div>
+                    
+                    <div class="project-results">
+                        <div class="result-item">+200% agendamentos</div>
+                        <div class="result-item">15 clínicas</div>
+                        <div class="result-item">95% satisfação</div>
+                    </div>
+                </div>
+            </div>
+            <div class="project-cta">
+                <a href="https://wa.me/5586999662001" target="_blank" class="btn btn-primary">Quero um Sistema Como Este</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Startup Tecnológica -->
+    <section id="startup-tecnologica" class="project-detail">
+        <div class="container">
+            <div class="project-content">
+                <div class="project-info">
+                    <span class="project-category">Startup</span>
+                    <h2>Startup Tecnológica</h2>
+                    <p class="project-description">
+                        Desenvolvemos a identidade visual completa e plataforma web para uma startup 
+                        de tecnologia, criando uma presença digital profissional que atraiu 
+                        investidores e clientes desde o lançamento.
+                    </p>
+                    
+                    <ul class="project-features">
+                        <li>Identidade visual completa</li>
+                        <li>Website institucional moderno</li>
+                        <li>Plataforma de apresentação para investidores</li>
+                        <li>Material de marketing digital</li>
+                        <li>Estratégia de branding</li>
+                        <li>Consultoria em posicionamento</li>
+                    </ul>
+                    
+                    <div class="tech-stack">
+                        <span class="tech-item">Adobe Creative Suite</span>
+                        <span class="tech-item">Figma</span>
+                        <span class="tech-item">HTML5</span>
+                        <span class="tech-item">CSS3</span>
+                        <span class="tech-item">JavaScript</span>
+                    </div>
+                    
+                    <div class="project-results">
+                        <div class="result-item">R$ 80k investimento</div>
+                        <div class="result-item">3 investidores</div>
+                        <div class="result-item">50+ leads</div>
+                    </div>
+                </div>
+                <div class="project-gallery">
+                    <img src="images/site startup.jpg" alt="Site Startup Tecnológica" class="main-image">
+                    <div class="gallery-thumbnails">
+                        <img src="images/nicho startup.jpg" alt="Design do nicho startup" class="thumbnail">
+                        <img src="images/montagem startup.jpg" alt="Montagem final" class="thumbnail">
+                    </div>
+                </div>
+            </div>
+            <div class="project-cta">
+                <a href="https://wa.me/5586999662001" target="_blank" class="btn btn-primary">Quero uma Identidade Como Esta</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restaurante Gourmet -->
+    <section id="restaurante-gourmet" class="project-detail">
+        <div class="container">
+            <div class="project-content">
+                <div class="project-gallery">
+                    <img src="images/site gourmet.jpg" alt="Site Restaurante Gourmet" class="main-image">
+                    <div class="gallery-thumbnails">
+                        <img src="images/nicho gourmet.jpg" alt="Design do nicho gourmet" class="thumbnail">
+                        <img src="images/montagem gourmet.jpg" alt="Montagem final" class="thumbnail">
+                    </div>
+                </div>
+                <div class="project-info">
+                    <span class="project-category">Marketing Digital</span>
+                    <h2>Restaurante Gourmet</h2>
+                    <p class="project-description">
+                        Criamos uma estratégia completa de marketing digital para um restaurante gourmet, 
+                        incluindo website, delivery online e gestão de redes sociais, resultando em 
+                        crescimento significativo nas vendas.
+                    </p>
+                    
+                    <ul class="project-features">
+                        <li>Website com cardápio digital</li>
+                        <li>Sistema de delivery integrado</li>
+                        <li>Gestão de redes sociais</li>
+                        <li>Campanhas de Google Ads</li>
+                        <li>Fotografia profissional dos pratos</li>
+                        <li>Programa de fidelidade digital</li>
+                    </ul>
+                    
+                    <div class="tech-stack">
+                        <span class="tech-item">WordPress</span>
+                        <span class="tech-item">Instagram Marketing</span>
+                        <span class="tech-item">Google Ads</span>
+                        <span class="tech-item">WhatsApp Business</span>
+                        <span class="tech-item">Photoshop</span>
+                    </div>
+                    
+                    <div class="project-results">
+                        <div class="result-item">+400% delivery</div>
+                        <div class="result-item">20k seguidores</div>
+                        <div class="result-item">+250% faturamento</div>
+                    </div>
+                </div>
+            </div>
+            <div class="project-cta">
+                <a href="https://wa.me/5586999662001" target="_blank" class="btn btn-primary">Quero Marketing Como Este</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="final-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Gostou dos Nossos Projetos?</h2>
+                <p>Vamos criar algo incrível para o seu negócio também!</p>
+                <a href="https://wa.me/5586999662001" target="_blank" class="btn btn-large">Solicite Seu Orçamento</a>
+                <div class="cta-benefits">
+                    <span><i class="fas fa-check"></i> Consultoria Gratuita</span>
+                    <span><i class="fas fa-check"></i> Orçamento Sem Compromisso</span>
+                    <span><i class="fas fa-check"></i> Resposta em 24h</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/noxus-logo.svg" alt="Noxus Studio Logo">
+                    <p>"Transformando Visões em Presença Digital Impactante."</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="portfolio.html">Portfólio</a></li>
+                        <li><a href="servicos.html">Serviços</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contato</h4>
+                    <p>Email: noxuscontprincipal@gmail.com</p>
+                    <p>WhatsApp: +55 86 999662001</p>
+                    <div class="social-icons">
+                        <a href="https://instagram.com/noxus.studio.br" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://facebook.com/noxus.studio.br" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Noxus Studio. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Smooth scroll para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Back to top button
+        const backToTop = document.querySelector('.back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTop.style.display = 'flex';
+            } else {
+                backToTop.style.display = 'none';
+            }
+        });
+
+        backToTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
